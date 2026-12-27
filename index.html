@@ -1,24 +1,448 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter</title><meta name="description" content="Aplikasi Android gratis untuk dokter anestesi dan ICU: dosis RSI, syringe pump, ventilator, 29 regional blok, USG/POCUS, Code Blue bersuara, dan skor ICU.">
-<link rel="canonical" href="https://anesticu.qlast.com/"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="AnestICU Pro"><meta property="og:locale" content="id_ID"><meta property="og:title" content="AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter"><meta property="og:description" content="Aplikasi Android gratis untuk dokter anestesi dan ICU: dosis RSI, syringe pump, ventilator, 29 regional blok, USG/POCUS, Code Blue bersuara, dan skor ICU."><meta property="og:url" content="https://anesticu.qlast.com/"><meta property="og:image" content="https://anesticu.qlast.com/img/og-index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#142f36"><link rel="icon" href="img/ikon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/ikon-180.png">
-<link rel="preload" href="font/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://anesticu.qlast.com/#situs","url":"https://anesticu.qlast.com/","name":"AnestICU Pro","inLanguage":"id","publisher":{"@id":"https://anesticu.qlast.com/#dr-hendra"}},{"@type":"WebPage","@id":"https://anesticu.qlast.com/","url":"https://anesticu.qlast.com/","name":"AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter","description":"Aplikasi Android gratis untuk dokter anestesi dan ICU: dosis RSI, syringe pump, ventilator, 29 regional blok, USG/POCUS, Code Blue bersuara, dan skor ICU.","inLanguage":"id","dateModified":"2026-12-26","isPartOf":{"@id":"https://anesticu.qlast.com/#situs"},"about":{"@id":"https://anesticu.qlast.com/#aplikasi"}},{"@type":"MobileApplication","@id":"https://anesticu.qlast.com/#aplikasi","name":"AnestICU Pro","operatingSystem":"Android 7.0 atau lebih baru","applicationCategory":"MedicalApplication","softwareVersion":"1.9.2","inLanguage":"id","url":"https://anesticu.qlast.com/","downloadUrl":"https://play.google.com/store/apps/details?id=id.anesticu.pro","installUrl":"https://play.google.com/store/apps/details?id=id.anesticu.pro","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://anesticu.qlast.com/img/ikon-512.png","screenshot":["https://anesticu.qlast.com/img/ok.webp","https://anesticu.qlast.com/img/rsi.webp","https://anesticu.qlast.com/img/usg.webp"],"author":{"@id":"https://anesticu.qlast.com/#dr-hendra"},"description":"Kalkulator dan panduan anestesi serta ICU berbahasa Indonesia untuk tenaga medis berlisensi."},{"@type":"Person","email":"anesticupro@gmail.com","@id":"https://anesticu.qlast.com/#dr-hendra","name":"dr. Bambang Hendra, Sp.An-TI","jobTitle":"Dokter spesialis anestesiologi dan terapi intensif","sameAs":["https://www.instagram.com/hendra_suikromo/"]},{"@type":"FAQPage","@id":"https://anesticu.qlast.com/#tanya","mainEntity":[{"@type":"Question","name":"Apakah AnestICU Pro gratis?","acceptedAnswer":{"@type":"Answer","text":"Ya. Semua modul gratis, tanpa iklan dan tanpa akun."}},{"@type":"Question","name":"Apakah perlu internet?","acceptedAnswer":{"@type":"Answer","text":"Tidak untuk menghitung. Internet hanya dipakai saat memasang dan memperbarui aplikasi."}},{"@type":"Question","name":"Siapa yang boleh memakai?","acceptedAnswer":{"@type":"Answer","text":"Tenaga medis berlisensi, terutama dokter anestesi, dokter ICU, dan peserta pendidikan spesialis. Keputusan klinis tetap pada dokter yang merawat."}},{"@type":"Question","name":"Di mana data pasien disimpan?","acceptedAnswer":{"@type":"Answer","text":"Di HP Anda saja. Aplikasi tidak punya akun atau server. Pakai inisial, jangan nama lengkap atau nomor rekam medis."}},{"@type":"Question","name":"Apakah ada versi iPhone?","acceptedAnswer":{"@type":"Answer","text":"Belum. AnestICU Pro saat ini tersedia untuk Android 7.0 ke atas."}}]}]}</script></head><body style="--w:var(--lav)">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter</title>
+<meta name="description" content="Aplikasi Android gratis untuk dokter anestesi dan ICU: 14 modul USG/POCUS, 29 regional blok, dosis RSI, syringe pump, ventilator, Renal + Antibiotik, Code Blue bersuara, dan skor ICU.">
+<link rel="canonical" href="https://anesticu.qlast.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnestICU Pro">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter">
+<meta property="og:description" content="Aplikasi Android gratis untuk dokter anestesi dan ICU: 14 modul USG/POCUS, 29 regional blok, dosis RSI, syringe pump, ventilator, Renal + Antibiotik, Code Blue bersuara, dan skor ICU.">
+<meta property="og:url" content="https://anesticu.qlast.com/">
+<meta property="og:image" content="https://anesticu.qlast.com/img/og-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E5561">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://anesticu.qlast.com/#situs","url":"https://anesticu.qlast.com/","name":"AnestICU Pro","inLanguage":"id","publisher":{"@id":"https://anesticu.qlast.com/#dr-hendra"}},{"@type":"WebPage","@id":"https://anesticu.qlast.com/","url":"https://anesticu.qlast.com/","name":"AnestICU Pro: Kalkulator Anestesi dan ICU untuk Dokter","description":"Aplikasi Android gratis untuk dokter anestesi dan ICU: 14 modul USG/POCUS, 29 regional blok, dosis RSI, syringe pump, ventilator, Renal + Antibiotik, Code Blue bersuara, dan skor ICU.","inLanguage":"id","dateModified":"2026-12-27","isPartOf":{"@id":"https://anesticu.qlast.com/#situs"},"about":{"@id":"https://anesticu.qlast.com/#aplikasi"}},{"@type":"MobileApplication","@id":"https://anesticu.qlast.com/#aplikasi","name":"AnestICU Pro","operatingSystem":"Android 7.0 atau lebih baru","applicationCategory":"MedicalApplication","softwareVersion":"1.9.2","inLanguage":"id","url":"https://anesticu.qlast.com/","downloadUrl":"https://play.google.com/store/apps/details?id=id.anesticu.pro","installUrl":"https://play.google.com/store/apps/details?id=id.anesticu.pro","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://anesticu.qlast.com/img/ikon-512.png","featureList":["14 modul USG / POCUS","29 regional blok lengkap gambar USG dan pemeriksa dosis","Kalkulator RSI sembilan obat dalam mg dan mL","Kalkulator Infus ICU / Syringe Pump mL per jam","Ventilator ICU dan Mechanical Power","Code Blue bersuara dan 9 checklist Krisis OR","Renal + Antibiotik dan kalkulasi klinis","10 slot pasien tersimpan lokal tanpa internet"],"screenshot":["https://anesticu.qlast.com/img/regblok.webp","https://anesticu.qlast.com/img/usg.webp","https://anesticu.qlast.com/img/rsi.webp","https://anesticu.qlast.com/img/vent-dasar.webp","https://anesticu.qlast.com/img/klinis.webp","https://anesticu.qlast.com/img/cbawal.webp"],"author":{"@id":"https://anesticu.qlast.com/#dr-hendra"},"description":"Kalkulator dan panduan anestesi serta ICU berbahasa Indonesia untuk tenaga medis berlisensi."},{"@type":"Person","@id":"https://anesticu.qlast.com/#dr-hendra","name":"dr. Bambang Hendra, Sp.An-TI","jobTitle":"Dokter spesialis anestesiologi dan terapi intensif","email":"anesticupro@gmail.com","sameAs":["https://www.instagram.com/hendra_suikromo/"]},{"@type":"VideoObject","@id":"https://anesticu.qlast.com/#demo-video","name":"Demo Aplikasi AnestICU Pro untuk Dokter Anestesi dan ICU","description":"Tampilan langsung modul kalkulator anestesi, ICU, USG POCUS, regional blok, dan panduan Code Blue di AnestICU Pro.","thumbnailUrl":"https://img.youtube.com/vi/Rg9sAWXz40Q/hqdefault.jpg","contentUrl":"https://www.youtube.com/watch?v=Rg9sAWXz40Q","embedUrl":"https://www.youtube.com/embed/Rg9sAWXz40Q","uploadDate":"2026-12-25","inLanguage":"id"},{"@type":"FAQPage","@id":"https://anesticu.qlast.com/#tanya","mainEntity":[{"@type":"Question","name":"Apakah AnestICU Pro gratis?","acceptedAnswer":{"@type":"Answer","text":"Ya. Semua modul gratis, tanpa iklan dan tanpa akun."}},{"@type":"Question","name":"Apakah perlu internet?","acceptedAnswer":{"@type":"Answer","text":"Tidak untuk menghitung. Internet hanya dipakai saat memasang dan memperbarui aplikasi."}},{"@type":"Question","name":"Siapa yang boleh memakai?","acceptedAnswer":{"@type":"Answer","text":"Tenaga medis berlisensi, terutama dokter anestesi, dokter ICU, dan peserta pendidikan spesialis. Keputusan klinis tetap tanggung jawab tenaga medis yang merawat."}},{"@type":"Question","name":"Di mana data pasien disimpan?","acceptedAnswer":{"@type":"Answer","text":"Data pasien tersimpan di HP Anda. Aplikasi tidak punya akun atau server. Pakai inisial, jangan nama lengkap atau nomor rekam medis."}},{"@type":"Question","name":"Apakah ada versi iPhone?","acceptedAnswer":{"@type":"Answer","text":"Belum. AnestICU Pro saat ini tersedia untuk Android 7.0 ke atas."}}]} ]}</script>
+<link rel="icon" href="img/ikon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
+<link rel="preload" href="font/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/regblok.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="beranda.css">
+</head>
+<body>
 <a class="lompat" href="#isi">Langsung ke isi</a>
-<header class="atas"><div class="isi"><a class="merek" href="index.html"><img src="img/ikon-48.png" width="40" height="40" alt="">AnestICU Pro</a><a class="tbl" href="https://play.google.com/store/apps/details?id=id.anesticu.pro">Pasang gratis</a></div></header>
+
+<div class="top-bar">
+  <strong>AnestICU Pro</strong> · Alat bantu hitung &amp; referensi anestesi dan ICU untuk tenaga medis berlisensi · Versi <span id="appVer">1.9.2</span> (Android 7.0+)
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <img src="img/ikon-48.png" width="36" height="36" alt="Logo AnestICU Pro">
+      <span>AnestICU Pro</span>
+    </a>
+    <nav class="room-nav" aria-label="Ruangan modul">
+      <a class="room-pill" href="#usg-utama" style="--rp:var(--biru);">USG / POCUS</a>
+      <a class="room-pill" href="#kamar-ok" style="--rp:var(--lav);">OK &amp; RSI</a>
+      <a class="room-pill" href="#icu-dalam" style="--rp:var(--mint);">ICU</a>
+      <a class="room-pill" href="#krisis" style="--rp:var(--pink);">Code Blue</a>
+      <a class="room-pill" href="#pasien" style="--rp:#d5ecea;">Pasien</a>
+      <a class="room-pill" href="#renal-klinis" style="--rp:var(--peach);">Renal &amp; Klinis</a>
+      <a class="room-pill" href="#modul46" style="--rp:#eef2f5;">46 Modul</a>
+    </nav>
+    <a class="pill-btn pill-ink pill-sm" href="https://play.google.com/store/apps/details?id=id.anesticu.pro" target="_blank" rel="noopener noreferrer">Unduh gratis</a>
+  </div>
+</header>
+
+<!-- ONE CONTINUOUS 6-SIDED 3D TITANIUM SMARTPHONE (ZIG-ZAG RIGHT -> LEFT -> RIGHT -> LEFT -> RIGHT -> LEFT -> RIGHT) -->
+<div class="flying-stage" id="flyingStage" aria-hidden="true">
+  <div class="titanium-body" id="titaniumBody">
+    <div class="phone-shadow"></div>
+    <div class="face-front">
+      <div class="bezel-inner">
+        <div class="punch-hole"></div>
+        <div class="screen-viewport" id="screenVp">
+          <div class="slide"><img src="img/usg.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Daftar 14 modul USG POCUS"></div>
+          <div class="slide"><img src="img/blok-adductor.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Adductor canal dengan gambar USG"></div>
+          <div class="slide"><img src="img/blok-dosis.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Pemeriksa dosis anestesi lokal"></div>
+          <div class="slide"><img src="img/rsi-ringkasan.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Sembilan obat RSI dalam mL dan mg"></div>
+          <div class="slide"><img src="img/infus.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Dosis menjadi mL per jam"></div>
+          <div class="slide"><img src="img/vent-dasar.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Ventilator Dasar di ICU"></div>
+          <div class="slide"><img src="img/vent.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Mechanical Power di ICU"></div>
+          <div class="slide"><img src="img/cbawal.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Code Blue sedang berjalan"></div>
+          <div class="slide"><img src="img/krisis-anafilaksis.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Checklist anaphylaxis dengan dosis"></div>
+          <div class="slide"><video id="cbVid" muted loop playsinline poster="img/cbawal.webp" src="img/cb.mp4" preload="none"></video></div>
+          <div class="slide"><img src="img/ok.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Beranda Kamar Operasi"></div>
+          <div class="slide"><img src="img/klinis.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Beranda Kalkulasi Klinis Renal dan Antibiotik"></div>
+          <div class="slide active"><img src="img/regblok.webp" width="640" height="1280" fetchpriority="high" decoding="async" alt="Daftar 29 Regional Blok: Interscalene, Superior trunk, Supraclavicular, Infraclavicular, Axillary"></div>
+          <div class="screen-glare" id="screenGlare"></div>
+        </div>
+      </div>
+      <div class="silhouette-layer" id="silLayer"></div>
+    </div>
+    <div class="face-back">
+      <div class="cam-grid">
+        <div class="cam-ring"></div><div class="cam-ring cam-sm"></div>
+        <div class="cam-ring"></div><div class="cam-ring cam-sm"></div>
+        <div class="cam-ring"></div><div></div>
+      </div>
+    </div>
+    <div class="face-right">
+      <div class="ant-line" style="top:54px;"></div>
+      <div class="hw-btn hw-vol"></div>
+      <div class="hw-btn hw-pwr"></div>
+      <div class="ant-line" style="bottom:54px;"></div>
+    </div>
+    <div class="face-left">
+      <div class="ant-line" style="top:54px;"></div>
+      <div class="ant-line" style="bottom:54px;"></div>
+    </div>
+    <div class="face-top"></div>
+    <div class="face-bottom"><div class="spen"></div><div class="spk"></div><div class="usbc"></div><div class="spk" style="width:12px;"></div></div>
+  </div>
+</div>
+
 <main id="isi">
-<section class="buka"><div class="isi"><div class="kata"><h1>Teman hitung sepanjang jaga.</h1><p>Dosis, ventilator, blok, USG, dan Code Blue untuk dokter anestesi dan ICU. Berbahasa Indonesia, jalan tanpa internet.</p><a class="tbl" href="https://play.google.com/store/apps/details?id=id.anesticu.pro">Pasang dari Google Play</a></div><div class="adegan"><img class="o" src="img/navy.webp" width="445" height="726" alt="Karikatur dr. Bambang Hendra, Sp.An-TI" fetchpriority="high"><div class="hp"><img fetchpriority=high src="img/ok.webp" width="640" height="1308" alt="Tab Kamar Operasi di AnestICU Pro"></div></div></div></section>
-<nav class="ruang" aria-label="Ruangan" data-gulir><ul><li><a href="#pasien" style="--r:#0f5a55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M22 21v-2a5 5 0 0 0-4-4.9"/></svg>Pasien</a></li><li><a href="#ok" style="--r:#8f74e0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>OK</a></li><li><a href="#icu" style="--r:#2fae88"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3 8 4-16 3 8h5"/></svg>ICU</a></li><li><a href="#emerg" style="--r:#e8436a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18v-6a6 6 0 0 1 12 0v6M4 21h16v-3H4zM12 2v1M4 5l1 1M20 5l-1 1"/></svg>Emergency</a></li><li><a href="#usg" style="--r:#3f8fe0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v9a3 3 0 0 1-1 2v3H10v-3a3 3 0 0 1-1-2zM6 19a9 9 0 0 0 12 0M12 16v2"/></svg>USG</a></li></ul></nav>
-<section class="pasien" id="pasien"><div class="isi"><div><h2>Isi pasien sekali</h2><p>Berat, usia, dan tinggi langsung dipakai untuk IBW, BMI, ukuran ETT, dan dosis obat. Ada 10 slot untuk pasien yang berbeda.</p></div><div class="kart"><div style="--k:var(--mint)">Berat<b>70 kg</b></div><div style="--k:var(--lav)">Usia<b>40 th</b></div><div style="--k:var(--peach)">Tinggi<b>160 cm</b></div></div></div></section>
-<div id="ok"><section class="r" style="--w:var(--lav)"><div class="isi"><div class="hp"><img loading=lazy src="img/rsi.webp" width="640" height="1308" alt="Modul RSI dengan volume obat induksi dalam mL"></div><div><h2>Di kamar operasi</h2><p>Dari jam puasa sampai pasien keluar dari PACU.</p><ul class="mod"><li><a href="kalkulator-rsi.html">RSI</a>Volume obat induksi dalam mL</li><li><b>Pre-op</b>Puasa, ASA, RCRI, STOP-Bang</li><li><b>NMB &amp; Reversal</b>TOF, sugammadex, neostigmine</li><li><b>MAC menurut Umur</b>Sevoflurane, isoflurane, desflurane</li><li><b>Anestesi Anak</b>ETT, cairan, MABL, dosis obat</li><li><b>PONV &amp; PACU</b>Apfel, POVOC, antiemetik, Aldrete</li></ul></div></div></section>
-<section class="r b" style="--w:#eeeafd"><div class="isi"><div class="hp"><img loading=lazy src="img/blok-langkah.webp" width="640" height="1308" alt="Adductor canal block: posisi probe, gambar USG, dan langkahnya"></div><div><h2>29 blok, dari posisi probe sampai dosis</h2><p>Setiap blok memuat gambar USG, langkah, dan pemeriksa dosis maksimal obat anestesi lokal. Spinal, epidural, dan LAST ada di modul tersendiri.</p><a class="tbl" style="margin-top:28px" href="regional-blok.html">Lihat 29 blok</a><p class="kecil">Gambar USG pada layar: Fei Y, dkk. BMC Anesthesiol 2020;20:260, CC BY 4.0.</p></div></div></section></div>
-<section class="r" id="icu" style="--w:var(--mint)"><div class="isi"><div class="hp"><img loading=lazy src="img/vent.webp" width="640" height="1308" alt="Mechanical Power di modul Ventilator"></div><div><h2>Di ICU</h2><p>Setelan napas, laju obat, dan skor, dengan rujukan di modulnya.</p><ul class="mod"><li><a href="ventilator-icu.html">Ventilator</a>Mode, ARDS, weaning, Mechanical Power</li><li><a href="kalkulator-syringe-pump.html">Syringe pump</a>mcg/kg/menit menjadi mL/jam</li><li><a href="skor-icu.html">Skor ICU</a>SOFA-2, RASS, CAM-ICU, KDIGO</li><li><b>AGD + Anion Gap</b>Asam-basa</li><li><b>CRRT dan TPE</b>Dosis efluen, plasmaferesis</li><li><b>Renal + Antibiotik</b>Dosis sesuai fungsi ginjal</li></ul></div></div></section>
-<section class="r b" id="emerg" style="--w:var(--pink)"><div class="isi"><div class="hp"><video id="klip" src="img/cb.mp4" width="480" height="984" muted loop playsinline preload="metadata" poster="img/cbawal.webp" aria-label="Rekaman layar Code Blue dengan suara panduan"></video></div><div><h2>Saat gawat</h2><p><a href="code-blue.html">Code Blue</a> memandu CPR dewasa dengan suara dan ketukan 110 kali per menit. <a href="krisis-kamar-operasi.html">Krisis OR</a> menyiapkan sembilan checklist dengan dosis per berat badan.</p><div style="margin-top:26px"><button class="tbl" id="suara" type="button">Dengar contoh suara</button><p class="kecil">Suara dibuat dengan bantuan AI.</p></div><p class="kecil"><a href="https://www.youtube.com/watch?v=Rg9sAWXz40Q">Tonton video demo aplikasi di YouTube</a></p></div></div></section>
-<section class="r usg" id="usg" style="--w:var(--biru)"><div class="isi"><div class="pocus"><img loading="lazy" src="img/karikatur-usg.webp" width="1280" height="664" alt="Karikatur dr. Bambang Hendra memeriksa jantung dengan USG"><div class="hp"><img loading=lazy src="img/usg.webp" width="640" height="1308" alt="Tab USG / POCUS dengan 14 modul di AnestICU Pro"></div></div><div><h2>USG / POCUS</h2><p>14 modul dengan letak probe, contoh gambar, nilai rujukan, dan kalkulatornya.</p><ul class="mod"><li><b>RUSH / Shock</b>Pump, tank, pipes</li><li><b>IVC + VExUS</b>Venous congestion</li><li><b>Echo</b>FoCUS, RV, SV/CO</li><li><b>Lung dan Diaphragm</b>LUS score, BLUE protocol</li><li><b>e-FAST</b>Free fluid, pneumothorax</li><li><b>ONSD dan TCD</b>Raised ICP, vasospasm</li></ul><a class="tbl" style="margin-top:28px" href="usg-pocus.html">Lihat 14 modul</a><p class="kecil">Karikatur dibuat dengan bantuan AI. Gambar di monitornya hanya ilustrasi.</p></div></div></section>
-<section class="kenal" id="tentang"><div class="isi"><div class="t"><h2>Yang membuat, dokter anestesi</h2><p>dr. Bambang Hendra, Sp.An-TI menyusun AnestICU Pro untuk kamar operasi dan ICU. Lebih dari 250 rujukan dengan DOI tercantum di dalam aplikasi.</p><p>Pertanyaan atau koreksi isi dapat dikirim ke <a href="mailto:anesticupro@gmail.com">anesticupro@gmail.com</a> atau <a href="https://www.instagram.com/hendra_suikromo/">Instagram @hendra_suikromo</a>.</p><p class="kecil">Karikatur dibuat dengan bantuan AI.</p><div class="tanya"><details open><summary>Apakah AnestICU Pro gratis?</summary><p>Ya. Semua modul gratis, tanpa iklan dan tanpa akun.</p></details><details><summary>Apakah perlu internet?</summary><p>Tidak untuk menghitung. Internet hanya dipakai saat memasang dan memperbarui aplikasi.</p></details><details><summary>Siapa yang boleh memakai?</summary><p>Tenaga medis berlisensi, terutama dokter anestesi, dokter ICU, dan peserta pendidikan spesialis. Keputusan klinis tetap pada dokter yang merawat.</p></details><details><summary>Di mana data pasien disimpan?</summary><p>Di HP Anda saja. Aplikasi tidak punya akun atau server. Pakai inisial, jangan nama lengkap atau nomor rekam medis.</p></details><details><summary>Apakah ada versi iPhone?</summary><p>Belum. AnestICU Pro saat ini tersedia untuk Android 7.0 ke atas.</p></details></div></div><img src="img/navy.webp" loading="lazy" width="445" height="726" alt=""></div></section>
+  <!-- STATION 0 · KANAN · HERO PASTEL + KARIKATUR + HP 3D (USG POCUS) -->
+  <div class="hero-band">
+    <section class="wrap hero">
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-usg);">Android · Semua Modul Gratis · Tanpa Iklan</span>
+        <h1>Teman hitung klinis <em>sepanjang jaga.</em></h1>
+        <p class="lead">14 modul USG/POCUS, 29 regional blok, dosis RSI, Infus ICU, ventilator, Renal + Antibiotik, dan Code Blue bersuara untuk dokter anestesi, dokter ICU, dan peserta pendidikan spesialis. Jalan tanpa internet.</p>
+        <div class="hero-actions">
+          <a class="pill-btn pill-ink" href="https://play.google.com/store/apps/details?id=id.anesticu.pro" target="_blank" rel="noopener noreferrer">Unduh gratis di Google Play</a>
+          <a class="pill-btn pill-white" href="#usg-utama">Lihat USG / POCUS ↓</a>
+        </div>
+        <ul class="metrics-strip">
+          <li>14 modul USG / POCUS</li>
+          <li>29 regional blok</li>
+          <li>46 modul total</li>
+          <li>9 checklist krisis</li>
+          <li>10 slot pasien</li>
+          <li>250+ rujukan DOI</li>
+        </ul>
+        <p class="hero-ai-note">Karikatur dibuat dengan bantuan AI.</p>
+      </div>
+      <div class="hero-stage">
+        <div class="slot-col">
+          <div class="phone-slot" data-station="0" data-slide="12"><div class="dock-halo"></div></div>
+          <img class="mob-shot" src="img/regblok.webp" width="640" height="1280" fetchpriority="high" decoding="async" alt="Daftar Regional Blok di AnestICU Pro">
+          <div class="cursor-cue">↔ Gerakkan kursor kiri-kanan • Gulir ke bawah ↓</div>
+        </div>
+        <img class="hero-karikatur" src="img/navy.webp" width="445" height="726" fetchpriority="high" decoding="async" alt="Karikatur dr. Bambang Hendra, Sp.An-TI">
+      </div>
+    </section>
+  </div>
+
+  <!-- STATION 1 · KIRI · MODUL PALING PERTAMA: USG / POCUS & 29 REGIONAL BLOK (PASTEL BIRU!) -->
+  <section class="zz-band bg-biru" id="usg-utama">
+    <div class="wrap zz-grid">
+      <div class="slot-col">
+        <div class="phone-slot" data-station="1" data-slide="0"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/blok-adductor.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Adductor canal gambar USG">
+      </div>
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-usg);">01 · Unggulan Utama · USG / POCUS &amp; 29 Regional Blok</span>
+        <h2>14 modul USG / POCUS dan 29 regional blok.</h2>
+        <p>Tersusun rapi per organ persis seperti di aplikasi — lengkap gambar USG, langkah prosedur, nilai rujukan bedside, dan pemeriksa dosis maksimal anestesi lokal.</p>
+        <div class="screen-tabs">
+          <button type="button" class="s-tab active" onclick="pickSlide(this, 0)">14 Modul USG</button>
+          <button type="button" class="s-tab" onclick="pickSlide(this, 1)">Adductor Canal (USG)</button>
+          <button type="button" class="s-tab" onclick="pickSlide(this, 2)">Pemeriksa Dosis Blok</button>
+        </div>
+        <div class="usg-groups">
+          <div class="usg-grp"><small><span>Shock</span><span>1 modul</span></small><strong>RUSH / Shock</strong><span>Pump, tank, pipes, jenis syok</span></div>
+          <div class="usg-grp"><small><span>Fluid &amp; Congestion</span><span>1 modul</span></small><strong>IVC + VExUS</strong><span>Fluid responsiveness, RAP</span></div>
+          <div class="usg-grp"><small><span>Lung</span><span>2 modul</span></small><strong>Lung US &amp; Diaphragm</strong><span>LUS score, BLUE, weaning</span></div>
+          <div class="usg-grp"><small><span>Brain &amp; ICP</span><span>2 modul</span></small><strong>ONSD &amp; TCD</strong><span>Optic nerve sheath, vasospasm</span></div>
+          <div class="usg-grp"><small><span>Cardiac</span><span>2 modul</span></small><strong>ECHO for D' &amp; Echo</strong><span>FoCUS, RV, SV/CO bedside</span></div>
+          <div class="usg-grp"><small><span>Airway, Vascular &amp; Trauma</span><span>6 modul</span></small><strong>Airway, CVC, DVT, Aorta, Gastric, e-FAST</strong></div>
+        </div>
+        <p class="caption-note">Gambar USG (Adductor canal): Fei Y, dkk. BMC Anesthesiol 2020;20:260, CC BY 4.0.</p>
+        <div class="link-row">
+          <a class="sub-link" href="usg-pocus.html">Lihat 14 Modul USG →</a>
+          <a class="sub-link" href="regional-blok.html">Lihat 29 Regional Blok →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 2 · KANAN · KAMAR OPERASI & RSI (PASTEL UNGU MUDA + 3D MASKER.PNG!) -->
+  <section class="zz-band bg-lav" id="kamar-ok">
+    <div class="wrap zz-grid">
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-ok);">02 · Kamar Operasi · RSI &amp; Infus ICU</span>
+        <div class="heading-with-art">
+          <div class="art3d-box"><img class="art-float" src="img/ui-masker.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ilustrasi 3D masker anestesi"></div>
+          <h2>Dosis langsung menjadi mL dan mL/jam.</h2>
+        </div>
+        <p>Mengurangi risiko salah konversi saat jaga padat: modul RSI menampilkan sembilan obat induksi langsung dalam mg dan volume mL, sedangkan Infus ICU mengubah dosis target menjadi laju mL/jam.</p>
+        <div class="screen-tabs">
+          <button type="button" class="s-tab active" onclick="pickSlide(this, 3)">Ringkasan 9 Obat RSI</button>
+          <button type="button" class="s-tab" onclick="pickSlide(this, 4)">Infus ICU (mL/jam)</button>
+        </div>
+        <ul class="zz-bullets" style="--dot-c:var(--c-ok);">
+          <li><span>Sembilan obat RSI langsung dalam mg dan volume mL siap tarik spuit</span></li>
+          <li><span>Infus ICU mengubah dosis target langsung menjadi laju mL/jam</span></li>
+        </ul>
+        <div class="link-row">
+          <a class="sub-link" href="kalkulator-rsi.html">Buka Kalkulator RSI →</a>
+          <a class="sub-link" href="kalkulator-syringe-pump.html">Buka Kalkulator Syringe Pump →</a>
+        </div>
+      </div>
+      <div class="slot-col">
+        <div class="phone-slot" data-station="2" data-slide="3"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/rsi-ringkasan.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Sembilan obat RSI dalam mL dan mg">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 3 · KIRI · ICU VENTILATOR (PASTEL HIJAU MINT + 3D PARU.PNG KEMBANG-KEMPIS!) -->
+  <section class="zz-band bg-mint" id="icu-dalam">
+    <div class="wrap zz-grid">
+      <div class="slot-col">
+        <div class="phone-slot" data-station="3" data-slide="5"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/vent.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Mechanical Power di ICU">
+      </div>
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-icu);">03 · ICU Lebih Dalam · Ventilator &amp; Paru</span>
+        <div class="heading-with-art">
+          <div class="art3d-box"><img class="art-breathe" src="img/ui-paru.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ilustrasi 3D paru kembang kempis"></div>
+          <h2>ICU lebih dalam.</h2>
+        </div>
+        <p>Ventilator, Mechanical Power, NIV, HFNC, SOFA-2, CRRT, TPE, AGD + Anion Gap, hingga Syok Septik Refrakter — tersusun rapi untuk ritme ruang perawatan intensif.</p>
+        <div class="screen-tabs">
+          <button type="button" class="s-tab active" onclick="pickSlide(this, 5)">Ventilator Dasar</button>
+          <button type="button" class="s-tab" onclick="pickSlide(this, 6)">Mechanical Power</button>
+        </div>
+        <ul class="zz-bullets" style="--dot-c:var(--c-icu);">
+          <li><span>Ventilator, Mechanical Power, NIV, dan HFNC dalam satu alur kerja</span></li>
+          <li><span>Skor SOFA-2, RASS + CAM-ICU, AKI Staging, CRRT, dan TPE</span></li>
+        </ul>
+        <div class="link-row">
+          <a class="sub-link" href="ventilator-icu.html">Detail Ventilator ICU →</a>
+          <a class="sub-link" href="skor-icu.html">Detail Skor ICU →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 4 · KANAN · EMERGENCY CODE BLUE (PASTEL MERAH MUDA + 3D DEFIB.PNG + EKG BERGERAK!) -->
+  <section class="zz-band bg-pink" id="krisis">
+    <div class="wrap zz-grid">
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-emerg);">04 · Emergency · Code Blue &amp; 9 Krisis OR</span>
+        <div class="heading-with-art">
+          <div class="art3d-box">
+            <img src="img/ui-defib.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ilustrasi 3D monitor defibrillator">
+            <svg class="defib-ecg" viewBox="0 0 46 22" aria-hidden="true">
+              <polyline class="ecg-path" points="1,12 10,12 14,4 19,19 24,8 28,12 45,12"/>
+            </svg>
+          </div>
+          <h2>Saat krisis, langkah dan dosisnya sudah siap.</h2>
+        </div>
+        <p>Code Blue dewasa bersuara lengkap ketukan CPR dan 9 checklist Krisis Kamar Operasi dengan dosis langsung dihitung dari berat badan pasien.</p>
+        <div class="screen-tabs">
+          <button type="button" class="s-tab active" onclick="pickSlide(this, 7)">Layar Code Blue</button>
+          <button type="button" class="s-tab" onclick="pickSlide(this, 8)">Checklist Anaphylaxis</button>
+          <button type="button" class="s-tab" id="cbSoundBtn" onclick="toggleCbSound(this)">🔊 Dengar Contoh Suara</button>
+        </div>
+        <ul class="zz-bullets" style="--dot-c:var(--c-emerg);">
+          <li><span>Panduan Code Blue dewasa bersuara dengan timer siklus dan pengingat obat</span></li>
+          <li><span>9 checklist Krisis OR siap pakai untuk situasi gawat kamar operasi</span></li>
+        </ul>
+        <p class="caption-note">Suara Code Blue dibuat dengan bantuan AI.</p>
+        <div class="link-row">
+          <a class="sub-link" href="code-blue.html">Detail Code Blue →</a>
+          <a class="sub-link" href="krisis-kamar-operasi.html">Detail Krisis OR →</a>
+          <a class="sub-link" href="https://www.youtube.com/watch?v=Rg9sAWXz40Q" target="_blank" rel="noopener noreferrer">Video Demo YouTube ↗</a>
+        </div>
+      </div>
+      <div class="slot-col">
+        <div class="phone-slot" data-station="4" data-slide="7"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/cbawal.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Code Blue sedang berjalan">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 5 · KIRI · PASIEN TERPADU (PASTEL TEAL LEMBUT + 3 KARTU PASTEL) -->
+  <section class="zz-band bg-pasien" id="pasien">
+    <div class="wrap zz-grid">
+      <div class="slot-col">
+        <div class="phone-slot" data-station="5" data-slide="10"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/ok.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Beranda Kamar Operasi AnestICU Pro">
+      </div>
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-pasien);">05 · Data Pasien Terpadu · 10 Slot</span>
+        <h2>Isi data pasien sekali.</h2>
+        <p>Berat, usia, dan tinggi langsung dipakai bersama oleh semua 46 modul — dilengkapi 10 slot pasien agar cepat berpindah antarpasien saat ronde ICU maupun kamar operasi.</p>
+        <div class="patient-cards">
+          <div class="p-card" style="background:var(--mint);">Berat<b>70 kg</b></div>
+          <div class="p-card" style="background:var(--lav);">Usia<b>40 th</b></div>
+          <div class="p-card" style="background:var(--peach);">Tinggi<b>160 cm</b></div>
+        </div>
+        <ul class="zz-bullets" style="--dot-c:var(--c-pasien);">
+          <li><span>10 slot pasien terpisah tersimpan lokal di HP Anda</span></li>
+          <li><span>Hasil baru muncul setelah data pasien diisi untuk mencegah salah baca angka bawaan</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATION 6 · KANAN · KLINIS RENAL + ANTIBIOTIK & PRIVASI (PASTEL ORANYE MUDA + 3D GINJAL.PNG!) -->
+  <section class="zz-band bg-peach" id="renal-klinis">
+    <div class="wrap zz-grid">
+      <div class="zz-copy">
+        <span class="clin-badge" style="--bc:var(--c-klinis);">06 · Klinis · Renal + Antibiotik &amp; Privasi</span>
+        <div class="heading-with-art">
+          <div class="art3d-box"><img class="art-float" src="img/ui-ginjal.webp" width="260" height="260" loading="lazy" decoding="async" alt="Ilustrasi 3D ginjal untuk modul Renal dan Antibiotik"></div>
+          <h2>Renal + Antibiotik, rujukan bisa dicek, data tetap di HP.</h2>
+        </div>
+        <p>Penyesuaian dosis sesuai fungsi ginjal, Elektrolit, Osmolalitas, dan CVC Depth — disertai lebih dari 250 rujukan dengan DOI di dalam aplikasi. Semua perhitungan berjalan tanpa internet.</p>
+        <ul class="zz-bullets" style="--dot-c:var(--c-klinis);">
+          <li><span>Modul Klinis: Renal + Antibiotik, Elektrolit, Osmolalitas, dan CVC Depth</span></li>
+          <li><span>Semua modul gratis, tanpa iklan dan tanpa akun.</span></li>
+          <li><span>Data pasien tersimpan di HP Anda. Aplikasi tidak meminta izin internet.</span></li>
+        </ul>
+        <div class="link-row">
+          <a class="sub-link" href="privasi.html">Baca Kebijakan Privasi →</a>
+        </div>
+      </div>
+      <div class="slot-col">
+        <div class="phone-slot" data-station="6" data-slide="11"><div class="dock-halo"></div></div>
+        <img class="mob-shot" src="img/klinis.webp" width="640" height="1280" loading="lazy" decoding="async" alt="Beranda Kalkulasi Klinis Renal dan Antibiotik">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DAFTAR 46 MODUL YANG BISA DICARI -->
+  <section class="pad" id="modul46">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Semua 46 modul di dalam AnestICU Pro.</h2>
+        <p>Ketik nama modul atau pilih ruangan untuk menyaring. Tab Emergency di aplikasi menampilkan "3 modul" karena memuat pintasan RUSH.</p>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="search" class="mod-search" id="modSearch" placeholder="Cari di 46 modul… misal: RUSH, VExUS, RSI, SOFA-2, Renal, Code Blue">
+        <span id="modCount" style="font-size:13.5px; font-weight:700; color:var(--tua);">Menampilkan 46 modul</span>
+      </div>
+      <div class="cat-pills" id="catPills">
+        <button type="button" class="cat-pill active" data-cat="all" style="--cp-bg:#e2f3f0; --cp-fg:#0E5561;">Semua (46)</button>
+        <button type="button" class="cat-pill" data-cat="usg" style="--cp-bg:var(--biru); --cp-fg:var(--c-usg);">USG / POCUS (14)</button>
+        <button type="button" class="cat-pill" data-cat="ok" style="--cp-bg:var(--lav); --cp-fg:var(--c-ok);">Kamar Operasi (10)</button>
+        <button type="button" class="cat-pill" data-cat="icu" style="--cp-bg:var(--mint); --cp-fg:var(--c-icu);">ICU (16)</button>
+        <button type="button" class="cat-pill" data-cat="emerg" style="--cp-bg:var(--pink); --cp-fg:var(--c-emerg);">Emergency (2)</button>
+        <button type="button" class="cat-pill" data-cat="klinis" style="--cp-bg:var(--peach); --cp-fg:var(--c-klinis);">Klinis (4)</button>
+      </div>
+      <div class="mod-grid" id="modGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. RUJUKAN & PRIVASI -->
+  <section class="pad tint" id="rujukan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Rujukan pedoman dan privasi.</h2>
+      </div>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Merujuk pada Pedoman Resmi</h3>
+          <p style="color:var(--ink-soft); font-size:15px;">Lebih dari 250 rujukan dengan DOI tercantum di dalam aplikasi, merujuk pada:</p>
+          <div class="guide-tags">
+            <span>Surviving Sepsis Campaign 2026</span><span>SCCM-ESICM 2026</span><span>ESICM 2023 dan 2025</span>
+            <span>ATS 2024 dan 2026</span><span>KDIGO 2012</span><span>AHA 2025</span>
+            <span>Resuscitation Council UK 2025</span><span>DAS 2025</span><span>Association of Anaesthetists QRH</span>
+            <span>PADIS 2025</span><span>ESPEN 2019</span><span>ASPEN 2020</span>
+            <span>ASFA 2026</span><span>ASRA</span><span>ASA 2023</span>
+            <span>ESAIC 2022</span><span>ASHP/IDSA 2020</span><span>SCCM 2024</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Privasi &amp; Offline</h3>
+          <ul class="safe-list">
+            <li>Semua modul gratis, tanpa iklan dan tanpa akun.</li>
+            <li>Data pasien tersimpan di HP Anda. Aplikasi tidak meminta izin internet.</li>
+            <li>Perhitungan berjalan tanpa internet.</li>
+            <li>Gunakan inisial saja, jangan nama lengkap atau nomor rekam medis.</li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a class="pill-btn pill-white pill-sm" href="https://suikromo.github.io/anesticu-privacy/privacy_policy.html" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Resmi ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PEMBUAT & HKI -->
+  <section class="pad" id="pembuat">
+    <div class="wrap">
+      <div class="creator-wrap">
+        <div class="creator-copy">
+          <h2>Yang membuat, dokter anestesi.</h2>
+          <p><strong>dr. Bambang Hendra, Sp.An-TI</strong> menyusun AnestICU Pro ("Pro" adalah bagian dari nama, bukan versi berbayar) untuk dokter anestesi, dokter ICU, dan peserta pendidikan spesialis.</p>
+          <div class="hki-pill">HKI Tercatat di Direktorat Jenderal Kekayaan Intelektual: EC002026120090</div>
+          <div class="contact-pills">
+            <a class="contact-pill" href="mailto:anesticupro@gmail.com">✉ anesticupro@gmail.com</a>
+            <a class="contact-pill" href="https://www.instagram.com/hendra_suikromo/" target="_blank" rel="noopener noreferrer">◎ Instagram @hendra_suikromo</a>
+          </div>
+          <div class="hero-actions" style="margin-bottom:8px;">
+            <a class="pill-btn pill-ink" href="https://play.google.com/store/apps/details?id=id.anesticu.pro" target="_blank" rel="noopener noreferrer">Unduh gratis di Google Play</a>
+            <a class="pill-btn pill-white" href="https://www.youtube.com/watch?v=Rg9sAWXz40Q" target="_blank" rel="noopener noreferrer">Video Demo YouTube ↗</a>
+          </div>
+          <p class="caption-note">Karikatur dibuat dengan bantuan AI.</p>
+        </div>
+        <img class="creator-img" src="img/navy.webp" width="445" height="726" loading="lazy" decoding="async" alt="Karikatur dr. Bambang Hendra, Sp.An-TI">
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TANYA JAWAB -->
+  <section class="pad tint" id="tanya">
+    <div class="wrap">
+      <div class="faq">
+        <div class="sec-head" style="margin-bottom:18px;"><h2>Tanya jawab.</h2></div>
+        <details open><summary>Apakah AnestICU Pro gratis?</summary><p>Ya. Semua modul gratis, tanpa iklan dan tanpa akun. "Pro" adalah bagian dari nama aplikasi, bukan versi berbayar.</p></details>
+        <details><summary>Apakah perlu internet?</summary><p>Tidak untuk menghitung. Perhitungan berjalan tanpa internet dan aplikasi tidak meminta izin internet. Internet hanya dipakai saat memasang atau memperbarui lewat Google Play.</p></details>
+        <details><summary>Siapa yang boleh memakai?</summary><p>Tenaga medis berlisensi, terutama dokter anestesi, dokter ICU, dan peserta pendidikan spesialis. Keputusan klinis tetap tanggung jawab tenaga medis yang merawat.</p></details>
+        <details><summary>Di mana data pasien disimpan?</summary><p>Data pasien tersimpan di HP Anda. Aplikasi tidak punya akun atau server. Pakai inisial, jangan nama lengkap atau nomor rekam medis.</p></details>
+        <details><summary>Apakah ada versi iPhone?</summary><p>Belum. AnestICU Pro saat ini tersedia untuk Android 7.0 ke atas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DISCLAIMER WAJIB -->
+  <section class="pad" style="padding-top:44px; padding-bottom:44px;">
+    <div class="wrap">
+      <div class="disclaimer-box">
+        <strong>Disclaimer Klinis Wajib</strong>
+        AnestICU Pro adalah alat bantu hitung dan referensi untuk tenaga medis berlisensi. Aplikasi ini bukan perangkat medis dan bukan pengganti penilaian klinis. Verifikasi setiap dosis dan setelan sebelum diterapkan ke pasien. Keputusan akhir tetap tanggung jawab tenaga medis yang merawat.
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="akhir"><div class="isi"><h2>Bawa ke jaga berikutnya</h2><a class="tbl" href="https://play.google.com/store/apps/details?id=id.anesticu.pro">Pasang dari Google Play</a>
-<nav class="kaki" aria-label="Halaman"><a href="kalkulator-rsi.html">RSI</a><a href="kalkulator-syringe-pump.html">Syringe pump</a><a href="ventilator-icu.html">Ventilator</a><a href="regional-blok.html">Regional Blok</a><a href="usg-pocus.html">USG / POCUS</a><a href="code-blue.html">Code Blue</a><a href="krisis-kamar-operasi.html">Krisis OR</a><a href="skor-icu.html">Skor ICU</a><a href="privasi.html">Privasi</a><a href="mailto:anesticupro@gmail.com">anesticupro@gmail.com</a><a href="https://www.instagram.com/hendra_suikromo/">Instagram @hendra_suikromo</a></nav>
-<small>Khusus tenaga medis berlisensi. Bukan perangkat medis dan tidak mendiagnosis, mengobati, atau mencegah kondisi medis apa pun. Keputusan klinis tetap pada dokter yang merawat.</small><small>AnestICU Pro untuk Android. HKI EC002026120090.</small></div></footer>
-<script src="situs.js" defer></script></body></html>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:26px;">
+      <h2 style="font-family:var(--serif); font-size:clamp(30px,4vw,44px); font-weight:500; color:#fff; margin-bottom:14px;">Bawa ke jaga berikutnya.</h2>
+      <a class="pill-btn pill-mint" href="https://play.google.com/store/apps/details?id=id.anesticu.pro" target="_blank" rel="noopener noreferrer">Unduh gratis di Google Play</a>
+    </div>
+    <div class="foot-links">
+      <a href="usg-pocus.html">USG / POCUS</a>
+      <a href="regional-blok.html">Regional Blok</a>
+      <a href="kalkulator-rsi.html">Kalkulator RSI</a>
+      <a href="kalkulator-syringe-pump.html">Syringe Pump</a>
+      <a href="ventilator-icu.html">Ventilator ICU</a>
+      <a href="code-blue.html">Code Blue</a>
+      <a href="krisis-kamar-operasi.html">Krisis OR</a>
+      <a href="skor-icu.html">Skor ICU</a>
+      <a href="privasi.html">Privasi</a>
+      <a href="mailto:anesticupro@gmail.com">anesticupro@gmail.com</a>
+      <a href="https://www.instagram.com/hendra_suikromo/" target="_blank" rel="noopener noreferrer">@hendra_suikromo</a>
+    </div>
+    <p>AnestICU Pro untuk Android · HKI EC002026120090 · Khusus tenaga medis berlisensi.</p>
+  </div>
+</footer>
+
+<script src="beranda.js" defer></script>
+</body>
+</html>
